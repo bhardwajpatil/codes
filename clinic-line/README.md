@@ -1,30 +1,76 @@
-# Clinic Line
+# 📞 Clinic Line
 
-A voice-first appointment desk for a clinic. An agent answers a simulated call, asks for the language (English, Hindi or Marathi), takes the patient's name, age and problem, picks a department and doctor, issues a token and adds the patient to that doctor's live queue.
+**A voice-first appointment desk for clinics, in English, Hindi and Marathi.**
 
-## Run it
+A patient "calls", the desk asks for their language, name, age and problem, issues a token and puts them in the doctor's queue. Built as a single HTML file with no framework and no build step.
 
-    python3 -m http.server 8000
+![Call console with post-call summary](screenshots/call.png)
 
-Then open http://localhost:8000 in Chrome. Voice input uses the browser's speech recognition; you can also type.
+## Why
+
+In a busy OPD, someone has to answer the phone, write down details and keep the queue in order. This demo shows how a voice agent could take that first step, including for callers who are more comfortable in Hindi or Marathi than in English.
 
 ## Features
 
-- Five-step intake (language, name, age, problem, confirm) with live extracted details
-- Real microphone input (Web Speech API) with typing as fallback, plus a scripted demo call in all three languages
+**Call console**
+- Five-step intake: Language → Name → Age → Problem → Confirm
+- Speech input and spoken replies, with typing as a fallback
+- Scripted demo call in all three languages
+- Live transcript and extracted details
 - Post-call summary with read-aloud and copy
-- Queue board with metrics, search, filters, call / in-cabin / done / no-show and CSV export
-- Keyword rules pick department and priority; when hosted as a Claude artifact, Claude also helps
-- Emergency signs tell the caller to ring 108 or 112 and go to the top of the queue
-- Standalone, bookings are saved in the browser's local storage
-- Single HTML file, no build step
+
+**Queue board**
+- Metrics: waiting, average wait, emergency/priority, completed today
+- Search and filters
+- Call next, mark in-cabin, done and no-show
+- CSV export of the day's queue
+
+![Queue board](screenshots/queue-board.png)
+
+## Try it
+
+```bash
+git clone https://github.com/bhardwajpatil/codes.git
+cd codes/clinic-line
+python3 -m http.server 8000
+```
+
+Open <http://localhost:8000> in Chrome and click **Simulate Demo Call**. To speak instead, click **Start new call**, then **Mic**, and allow the microphone.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Caller speaks or types] --> B[Language, name, age, problem]
+    B --> C{Emergency signs?}
+    C -- yes --> D[Say: call 108 or 112<br>Top of the queue]
+    C -- no --> E[Confirm details]
+    E --> F[Pick department and priority]
+    F --> G[Token and queue board]
+    D --> G
+```
+
+| Part | Used |
+|---|---|
+| Interface | HTML, CSS, vanilla JavaScript |
+| Speech | Web Speech API (recognition and synthesis) |
+| Department and priority | Keyword rules in three languages. The Claude artifact version can also ask Claude |
+| Storage | `localStorage` (shared database in the artifact version) |
 
 ## Limits
 
-This is a demo. The doctors are fictional, it does not diagnose, and it is not a real phone line. Do not enter real patient data.
+- A demo, **not a medical device**. It does not diagnose.
+- Doctors and patients shown are fictional. Do not enter real patient data.
+- Not connected to a phone network.
+- Speech support and voices vary by browser and device.
+- Keyword matching can miss or misread symptoms.
 
-## Next steps
+## Roadmap
 
-- Real phone calls through Twilio or Exotel
-- A backend and database shared between devices
-- Staff login
+- [ ] Real phone calls through Twilio or Exotel
+- [ ] Backend and shared database
+- [ ] Staff login
+- [ ] SMS token confirmation
+- [ ] Test suite for the triage rules
+
+Built with help from Claude.
