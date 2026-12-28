@@ -8,13 +8,16 @@ A voice-first appointment desk for a clinic. An agent answers a simulated call, 
 
 Then open http://localhost:8000 in Chrome. Voice input uses the browser's speech recognition; you can also type.
 
-## How it works
+## Features
 
-- Single HTML file, no build step
-- Web Speech API for listening and speaking
-- Keyword rules pick the department; when hosted as a Claude artifact, Claude also helps
-- Emergency signs skip booking and tell the caller to ring 108 or 112
+- Five-step intake (language, name, age, problem, confirm) with live extracted details
+- Real microphone input (Web Speech API) with typing as fallback, plus a scripted demo call in all three languages
+- Post-call summary with read-aloud and copy
+- Queue board with metrics, search, filters, call / in-cabin / done / no-show and CSV export
+- Keyword rules pick department and priority; when hosted as a Claude artifact, Claude also helps
+- Emergency signs tell the caller to ring 108 or 112 and go to the top of the queue
 - Standalone, bookings are saved in the browser's local storage
+- Single HTML file, no build step
 
 ## Limits
 
